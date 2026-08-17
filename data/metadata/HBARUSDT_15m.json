@@ -1,0 +1,14 @@
+{
+  "symbol": "HBARUSDT",
+  "timeframe": "15m",
+  "earliestAvailable": 1635147000000,
+  "latestAvailable": 1786826700000,
+  "earliestDownloaded": 1635147000000,
+  "latestDownloaded": 1786826700000,
+  "lastSuccessfulRequest": 1786828145509,
+  "candleCount": 168534,
+  "status": "complete",
+  "lastUpdated": 1786828145509,
+  "validationStatus": "unknown",
+  "error": null
+}

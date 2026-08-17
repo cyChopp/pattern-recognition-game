@@ -1,0 +1,14 @@
+{
+  "symbol": "BCHUSDT",
+  "timeframe": "15m",
+  "earliestAvailable": null,
+  "latestAvailable": 1786825800000,
+  "earliestDownloaded": null,
+  "latestDownloaded": null,
+  "lastSuccessfulRequest": null,
+  "candleCount": 0,
+  "status": "unavailable",
+  "lastUpdated": null,
+  "validationStatus": "unknown",
+  "error": "no candles available from Bybit"
+}

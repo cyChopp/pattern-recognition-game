@@ -1,0 +1,14 @@
+{
+  "symbol": "APTUSDT",
+  "timeframe": "1d",
+  "earliestAvailable": 1666137600000,
+  "latestAvailable": 1786665600000,
+  "earliestDownloaded": 1666137600000,
+  "latestDownloaded": 1786665600000,
+  "lastSuccessfulRequest": 1786830207435,
+  "candleCount": 1396,
+  "status": "complete",
+  "lastUpdated": 1786830207436,
+  "validationStatus": "unknown",
+  "error": null
+}

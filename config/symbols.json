@@ -1,0 +1,32 @@
+{
+  "category": "linear",
+  "quoteCoin": "USDT",
+  "timeframes": ["5m", "15m", "1h", "4h", "1d"],
+  "symbols": [
+    "BTCUSDT",
+    "ETHUSDT",
+    "XRPUSDT",
+    "BNBUSDT",
+    "SOLUSDT",
+    "DOGEUSDT",
+    "ADAUSDT",
+    "AVAXUSDT",
+    "LINKUSDT",
+    "DOTUSDT",
+    "TRXUSDT",
+    "LTCUSDT",
+    "BCHUSDT",
+    "SUIUSDT",
+    "TONUSDT",
+    "XLMUSDT",
+    "HBARUSDT",
+    "1000PEPEUSDT",
+    "UNIUSDT",
+    "AAVEUSDT",
+    "NEARUSDT",
+    "APTUSDT",
+    "ICPUSDT",
+    "ETCUSDT",
+    "FILUSDT"
+  ]
+}

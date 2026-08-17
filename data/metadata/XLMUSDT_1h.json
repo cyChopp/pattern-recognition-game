@@ -1,0 +1,14 @@
+{
+  "symbol": "XLMUSDT",
+  "timeframe": "1h",
+  "earliestAvailable": 1630389600000,
+  "latestAvailable": 1786824000000,
+  "earliestDownloaded": 1630389600000,
+  "latestDownloaded": 1786824000000,
+  "lastSuccessfulRequest": 1786827726132,
+  "candleCount": 43455,
+  "status": "complete",
+  "lastUpdated": 1786827726133,
+  "validationStatus": "unknown",
+  "error": null
+}

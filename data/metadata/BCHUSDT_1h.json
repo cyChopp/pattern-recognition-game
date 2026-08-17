@@ -1,0 +1,14 @@
+{
+  "symbol": "BCHUSDT",
+  "timeframe": "1h",
+  "earliestAvailable": 1607925600000,
+  "latestAvailable": 1786820400000,
+  "earliestDownloaded": 1607925600000,
+  "latestDownloaded": 1786820400000,
+  "lastSuccessfulRequest": 1786826942974,
+  "candleCount": 49694,
+  "status": "complete",
+  "lastUpdated": 1786826942975,
+  "validationStatus": "unknown",
+  "error": null
+}

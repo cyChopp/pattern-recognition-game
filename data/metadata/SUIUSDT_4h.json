@@ -1,0 +1,14 @@
+{
+  "symbol": "SUIUSDT",
+  "timeframe": "4h",
+  "earliestAvailable": 1683115200000,
+  "latestAvailable": 1786809600000,
+  "earliestDownloaded": 1683115200000,
+  "latestDownloaded": 1786809600000,
+  "lastSuccessfulRequest": 1786827262313,
+  "candleCount": 7202,
+  "status": "complete",
+  "lastUpdated": 1786827262314,
+  "validationStatus": "unknown",
+  "error": null
+}

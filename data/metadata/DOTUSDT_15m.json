@@ -1,0 +1,14 @@
+{
+  "symbol": "DOTUSDT",
+  "timeframe": "15m",
+  "earliestAvailable": 1616059800000,
+  "latestAvailable": 1786824900000,
+  "earliestDownloaded": 1616059800000,
+  "latestDownloaded": 1786824900000,
+  "lastSuccessfulRequest": 1786826286522,
+  "candleCount": 189740,
+  "status": "complete",
+  "lastUpdated": 1786826286522,
+  "validationStatus": "unknown",
+  "error": null
+}

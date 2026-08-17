@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bybit Dataset Viewer</title>
+    <link rel="stylesheet" href="/styles.css?v=4" />
+  </head>
+  <body>
+    <header class="toolbar">
+      <span class="brand">Bybit&nbsp;Perp&nbsp;Data</span>
+      <nav class="nav"><a class="active" href="/">Browse</a><a href="/game">Game</a></nav>
+      <label>Symbol
+        <select id="symbol"></select>
+      </label>
+      <label>Timeframe
+        <select id="timeframe"></select>
+      </label>
+      <label>Candles
+        <select id="limit">
+          <option value="500">500</option>
+          <option value="1000">1000</option>
+          <option value="3000" selected>3000</option>
+          <option value="10000">10000</option>
+          <option value="50000">50000</option>
+        </select>
+      </label>
+      <button id="reload">Reload</button>
+      <span id="meta" class="meta"></span>
+    </header>
+    <main>
+      <div id="chart"></div>
+      <div id="legend" class="legend"></div>
+      <div id="status" class="status"></div>
+    </main>
+    <script src="/vendor/lightweight-charts.js"></script>
+    <script src="/ema.js?v=4"></script>
+    <script src="/app.js?v=6"></script>
+  </body>
+</html>

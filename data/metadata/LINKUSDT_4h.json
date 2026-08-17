@@ -1,0 +1,14 @@
+{
+  "symbol": "LINKUSDT",
+  "timeframe": "4h",
+  "earliestAvailable": 1603267200000,
+  "latestAvailable": 1786809600000,
+  "earliestDownloaded": 1603267200000,
+  "latestDownloaded": 1786809600000,
+  "lastSuccessfulRequest": 1786825881007,
+  "candleCount": 12747,
+  "status": "complete",
+  "lastUpdated": 1786825881008,
+  "validationStatus": "unknown",
+  "error": null
+}

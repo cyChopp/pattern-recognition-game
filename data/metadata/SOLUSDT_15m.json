@@ -1,0 +1,14 @@
+{
+  "symbol": "SOLUSDT",
+  "timeframe": "15m",
+  "earliestAvailable": 1634256000000,
+  "latestAvailable": 1786823100000,
+  "earliestDownloaded": 1634256000000,
+  "latestDownloaded": 1786823100000,
+  "lastSuccessfulRequest": 1786824479305,
+  "candleCount": 169520,
+  "status": "complete",
+  "lastUpdated": 1786824479305,
+  "validationStatus": "unknown",
+  "error": null
+}

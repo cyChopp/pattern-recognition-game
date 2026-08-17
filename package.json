@@ -1,0 +1,29 @@
+{
+  "name": "bybit-perp-data-downloader",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Offline historical OHLCV downloader for Bybit linear USDT perpetual futures.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "data:download": "tsx scripts/download.ts",
+    "data:update": "tsx scripts/update.ts",
+    "data:validate": "tsx scripts/validate.ts",
+    "data:status": "tsx scripts/status.ts",
+    "data:viewer": "tsx src/viewer/server.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@dsnp/parquetjs": "^1.8.0",
+    "lightweight-charts": "^4.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0",
+    "vitest": "^2.1.0"
+  }
+}

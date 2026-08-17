@@ -1,0 +1,14 @@
+{
+  "symbol": "1000PEPEUSDT",
+  "timeframe": "4h",
+  "earliestAvailable": 1683100800000,
+  "latestAvailable": 1786809600000,
+  "earliestDownloaded": 1683100800000,
+  "latestDownloaded": 1786809600000,
+  "lastSuccessfulRequest": 1786828498035,
+  "candleCount": 7203,
+  "status": "complete",
+  "lastUpdated": 1786828498036,
+  "validationStatus": "unknown",
+  "error": null
+}

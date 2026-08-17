@@ -1,0 +1,14 @@
+{
+  "symbol": "ADAUSDT",
+  "timeframe": "5m",
+  "earliestAvailable": 1616053800000,
+  "latestAvailable": 1786824600000,
+  "earliestDownloaded": 1616053800000,
+  "latestDownloaded": 1786824600000,
+  "lastSuccessfulRequest": 1786825244593,
+  "candleCount": 569237,
+  "status": "complete",
+  "lastUpdated": 1786825244594,
+  "validationStatus": "unknown",
+  "error": null
+}

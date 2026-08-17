@@ -1,0 +1,14 @@
+{
+  "symbol": "AAVEUSDT",
+  "timeframe": "4h",
+  "earliestAvailable": 1620892800000,
+  "latestAvailable": 1786809600000,
+  "earliestDownloaded": 1620892800000,
+  "latestDownloaded": 1786809600000,
+  "lastSuccessfulRequest": 1786829403956,
+  "candleCount": 11523,
+  "status": "complete",
+  "lastUpdated": 1786829403956,
+  "validationStatus": "unknown",
+  "error": null
+}

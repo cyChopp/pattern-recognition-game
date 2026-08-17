@@ -1,0 +1,14 @@
+{
+  "symbol": "ETHUSDT",
+  "timeframe": "5m",
+  "earliestAvailable": 1615766400000,
+  "latestAvailable": 1786822500000,
+  "earliestDownloaded": 1615766400000,
+  "latestDownloaded": 1786822500000,
+  "lastSuccessfulRequest": 1786823162474,
+  "candleCount": 570188,
+  "status": "complete",
+  "lastUpdated": 1786823162474,
+  "validationStatus": "unknown",
+  "error": null
+}

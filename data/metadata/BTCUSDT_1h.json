@@ -1,0 +1,14 @@
+{
+  "symbol": "BTCUSDT",
+  "timeframe": "1h",
+  "earliestAvailable": 1585130400000,
+  "latestAvailable": 1786816800000,
+  "earliestDownloaded": 1585130400000,
+  "latestDownloaded": 1786816800000,
+  "lastSuccessfulRequest": 1786822854603,
+  "candleCount": 56025,
+  "status": "complete",
+  "lastUpdated": 1786822854603,
+  "validationStatus": "unknown",
+  "error": null
+}

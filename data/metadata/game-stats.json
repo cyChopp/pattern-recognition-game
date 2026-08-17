@@ -1,0 +1,24 @@
+{
+  "rounds": 13,
+  "wins": 0,
+  "losses": 13,
+  "pushes": 0,
+  "currentStreak": -13,
+  "bestStreak": 0,
+  "worstStreak": -13,
+  "perSymbol": {
+    "1000PEPEUSDT": {
+      "rounds": 6,
+      "wins": 0
+    },
+    "SOLUSDT": {
+      "rounds": 6,
+      "wins": 0
+    },
+    "HBARUSDT": {
+      "rounds": 1,
+      "wins": 0
+    }
+  },
+  "updatedAt": 1786913864797
+}

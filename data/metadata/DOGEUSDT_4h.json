@@ -1,0 +1,14 @@
+{
+  "symbol": "DOGEUSDT",
+  "timeframe": "4h",
+  "earliestAvailable": 1622620800000,
+  "latestAvailable": 1786809600000,
+  "earliestDownloaded": 1622620800000,
+  "latestDownloaded": 1786809600000,
+  "lastSuccessfulRequest": 1786824932478,
+  "candleCount": 11403,
+  "status": "complete",
+  "lastUpdated": 1786824932478,
+  "validationStatus": "unknown",
+  "error": null
+}

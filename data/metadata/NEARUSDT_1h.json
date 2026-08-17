@@ -1,0 +1,14 @@
+{
+  "symbol": "NEARUSDT",
+  "timeframe": "1h",
+  "earliestAvailable": 1633924800000,
+  "latestAvailable": 1786824000000,
+  "earliestDownloaded": 1633924800000,
+  "latestDownloaded": 1786824000000,
+  "lastSuccessfulRequest": 1786829841094,
+  "candleCount": 42473,
+  "status": "complete",
+  "lastUpdated": 1786829841094,
+  "validationStatus": "unknown",
+  "error": null
+}

@@ -1,0 +1,14 @@
+{
+  "symbol": "BNBUSDT",
+  "timeframe": "15m",
+  "earliestAvailable": 1624950900000,
+  "latestAvailable": 1786822200000,
+  "earliestDownloaded": 1624950900000,
+  "latestDownloaded": 1786822200000,
+  "lastSuccessfulRequest": 1786824093316,
+  "candleCount": 179858,
+  "status": "complete",
+  "lastUpdated": 1786824093316,
+  "validationStatus": "unknown",
+  "error": null
+}

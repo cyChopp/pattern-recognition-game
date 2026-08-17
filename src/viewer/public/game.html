@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bybit Prediction Game</title>
+    <link rel="stylesheet" href="/styles.css?v=8" />
+  </head>
+  <body>
+    <header class="toolbar">
+      <span class="brand">Prediction&nbsp;Game</span>
+      <nav class="nav"><a href="/">Browse</a><a class="active" href="/game">Game</a></nav>
+      <label>Symbol
+        <select id="symbol"></select>
+      </label>
+      <label>Timeframe
+        <select id="timeframe"></select>
+      </label>
+      <label>Buffer
+        <select id="horizon" title="Minimum future runway when picking a random date">
+          <option value="1w">1 week</option>
+          <option value="1m" selected>1 month</option>
+          <option value="3m">3 months</option>
+        </select>
+      </label>
+      <button id="step" title="Reveal the next candle at the selected timeframe">＋Candle</button>
+      <button id="reveal" class="ghost" disabled>Reveal ▸</button>
+      <span id="verdict" class="verdict"></span>
+      <button id="next">Next ▸</button>
+    </header>
+
+    <main>
+      <div id="chart"></div>
+      <div id="draw-tools" class="draw-tools">
+        <button id="draw-cursor" class="dtool active" title="Cursor (Esc)">↖</button>
+        <span class="sep"></span>
+        <button id="draw-trend" class="dtool" title="Trend line — click two endpoints">╱</button>
+        <button id="draw-hline" class="dtool" title="Horizontal line — click to place">─</button>
+        <button id="draw-vline" class="dtool" title="Vertical line — click to place">│</button>
+        <button id="draw-rect" class="dtool" title="Rectangle — click two opposite corners">▭</button>
+        <button id="draw-pen" class="dtool" title="Pen — press and drag to draw freehand">✎</button>
+        <span class="sep"></span>
+        <button id="draw-clear" class="dtool clear" title="Clear all drawings">🗑</button>
+      </div>
+      <div id="legend" class="legend"></div>
+      <div id="hint" class="hint"></div>
+
+      <aside class="trade">
+        <div class="panel-title">Position</div>
+        <div class="dir-toggle">
+          <button id="long" class="dir long active">LONG</button>
+          <button id="short" class="dir short">SHORT</button>
+        </div>
+
+        <label class="field">Entry
+          <input id="entry" type="number" step="any" />
+        </label>
+        <label class="field">Take&nbsp;profit
+          <span class="with-pick">
+            <input id="tp" type="number" step="any" />
+            <button id="pick-tp" class="pick" title="Click chart to set">◎</button>
+          </span>
+        </label>
+        <label class="field">Stop&nbsp;loss
+          <span class="with-pick">
+            <input id="sl" type="number" step="any" />
+            <button id="pick-sl" class="pick" title="Click chart to set">◎</button>
+          </span>
+        </label>
+        <label class="field">R&nbsp;multiple
+          <input id="rr" type="number" step="0.1" min="0" placeholder="e.g. 2" />
+        </label>
+
+        <div class="rr-readout">
+          <div><span>Risk</span><b id="risk-pct">—</b></div>
+          <div><span>Reward</span><b id="reward-pct">—</b></div>
+          <div class="rr-big"><span>R:R</span><b id="rr-val">—</b></div>
+        </div>
+        <div class="pick-hint" id="pick-hint">Set entry, TP and SL — click ◎ then the chart, or type values.</div>
+      </aside>
+
+      <aside class="scorepanel">
+        <div class="panel-title">Session</div>
+        <div class="score-row"><span>Rounds</span><b id="s-rounds">0</b></div>
+        <div class="score-row win"><span>Wins (TP)</span><b id="s-wins">0</b></div>
+        <div class="score-row loss"><span>Losses (SL)</span><b id="s-losses">0</b></div>
+        <div class="score-row"><span>Expired</span><b id="s-push">0</b></div>
+        <div class="score-row"><span>Win rate</span><b id="s-acc">—</b></div>
+        <div class="score-row"><span>Streak</span><b id="s-streak">0</b></div>
+        <div class="score-row"><span>Best</span><b id="s-best">0</b></div>
+        <div class="score-bar"><div id="s-fill" class="score-fill"></div></div>
+        <button id="reset" class="reset">Reset stats</button>
+      </aside>
+    </main>
+
+    <script src="/vendor/lightweight-charts.js"></script>
+    <script src="/ema.js?v=4"></script>
+    <script src="/drawings.js?v=2"></script>
+    <script src="/game.js?v=10"></script>
+  </body>
+</html>

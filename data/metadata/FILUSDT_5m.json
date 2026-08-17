@@ -1,0 +1,14 @@
+{
+  "symbol": "FILUSDT",
+  "timeframe": "5m",
+  "earliestAvailable": 1624950900000,
+  "latestAvailable": 1786830600000,
+  "earliestDownloaded": 1624950900000,
+  "latestDownloaded": 1786830600000,
+  "lastSuccessfulRequest": 1786831438667,
+  "candleCount": 539600,
+  "status": "complete",
+  "lastUpdated": 1786831438667,
+  "validationStatus": "unknown",
+  "error": null
+}

@@ -1,0 +1,7 @@
+node_modules/
+dist/
+data/**/*.parquet
+data/metadata/datasets.json
+.env
+*.log
+.DS_Store

@@ -1,0 +1,14 @@
+{
+  "symbol": "ETCUSDT",
+  "timeframe": "1h",
+  "earliestAvailable": 1624950000000,
+  "latestAvailable": 1786824000000,
+  "earliestDownloaded": 1624950000000,
+  "latestDownloaded": 1786824000000,
+  "lastSuccessfulRequest": 1786831114130,
+  "candleCount": 44966,
+  "status": "complete",
+  "lastUpdated": 1786831114131,
+  "validationStatus": "unknown",
+  "error": null
+}

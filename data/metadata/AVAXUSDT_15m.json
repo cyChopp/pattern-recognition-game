@@ -1,0 +1,14 @@
+{
+  "symbol": "AVAXUSDT",
+  "timeframe": "15m",
+  "earliestAvailable": 1631694600000,
+  "latestAvailable": 1786824000000,
+  "earliestDownloaded": 1631694600000,
+  "latestDownloaded": 1786824000000,
+  "lastSuccessfulRequest": 1786825737396,
+  "candleCount": 172367,
+  "status": "complete",
+  "lastUpdated": 1786825737396,
+  "validationStatus": "unknown",
+  "error": null
+}

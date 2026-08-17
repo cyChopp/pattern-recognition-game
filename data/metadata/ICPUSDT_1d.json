@@ -1,0 +1,14 @@
+{
+  "symbol": "ICPUSDT",
+  "timeframe": "1d",
+  "earliestAvailable": 1631664000000,
+  "latestAvailable": 1786665600000,
+  "earliestDownloaded": 1631664000000,
+  "latestDownloaded": 1786665600000,
+  "lastSuccessfulRequest": 1786830646113,
+  "candleCount": 1795,
+  "status": "complete",
+  "lastUpdated": 1786830646113,
+  "validationStatus": "unknown",
+  "error": null
+}

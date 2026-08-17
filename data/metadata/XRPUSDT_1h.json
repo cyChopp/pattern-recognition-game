@@ -1,0 +1,14 @@
+{
+  "symbol": "XRPUSDT",
+  "timeframe": "1h",
+  "earliestAvailable": 1620896400000,
+  "latestAvailable": 1786816800000,
+  "earliestDownloaded": 1620896400000,
+  "latestDownloaded": 1786816800000,
+  "lastSuccessfulRequest": 1786823707688,
+  "candleCount": 46090,
+  "status": "complete",
+  "lastUpdated": 1786823707688,
+  "validationStatus": "unknown",
+  "error": null
+}

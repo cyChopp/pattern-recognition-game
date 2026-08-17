@@ -1,0 +1,14 @@
+{
+  "symbol": "TRXUSDT",
+  "timeframe": "4h",
+  "earliestAvailable": 1630411200000,
+  "latestAvailable": 1786809600000,
+  "earliestDownloaded": 1630411200000,
+  "latestDownloaded": 1786809600000,
+  "lastSuccessfulRequest": 1786826722724,
+  "candleCount": 10862,
+  "status": "complete",
+  "lastUpdated": 1786826722725,
+  "validationStatus": "unknown",
+  "error": null
+}

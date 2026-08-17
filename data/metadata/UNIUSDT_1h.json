@@ -1,0 +1,14 @@
+{
+  "symbol": "UNIUSDT",
+  "timeframe": "1h",
+  "earliestAvailable": 1638230400000,
+  "latestAvailable": 1786824000000,
+  "earliestDownloaded": 1638230400000,
+  "latestDownloaded": 1786824000000,
+  "lastSuccessfulRequest": 1786828922700,
+  "candleCount": 41277,
+  "status": "complete",
+  "lastUpdated": 1786828922700,
+  "validationStatus": "unknown",
+  "error": null
+}

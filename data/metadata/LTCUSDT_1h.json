@@ -1,0 +1,14 @@
+{
+  "symbol": "LTCUSDT",
+  "timeframe": "1h",
+  "earliestAvailable": 1603270800000,
+  "latestAvailable": 1786820400000,
+  "earliestDownloaded": 1603270800000,
+  "latestDownloaded": 1786820400000,
+  "lastSuccessfulRequest": 1786826827332,
+  "candleCount": 50987,
+  "status": "complete",
+  "lastUpdated": 1786826827332,
+  "validationStatus": "unknown",
+  "error": null
+}
