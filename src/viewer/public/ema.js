@@ -46,6 +46,11 @@ function updateEMASeries(emaSeries, candles) {
   }
 }
 
+/** Show/hide every EMA line at once. */
+function setEMAVisible(emaSeries, visible) {
+  for (const { series } of emaSeries) series.applyOptions({ visible: !!visible });
+}
+
 /** Render a small colored legend into `el`. */
 function buildEMALegend(el) {
   if (!el) return;
@@ -54,4 +59,4 @@ function buildEMALegend(el) {
     EMA_CONFIG.map((c) => `<span class="ema-item"><i style="background:${c.color}"></i>${c.period}</span>`).join('');
 }
 
-window.EMA = { CONFIG: EMA_CONFIG, compute: computeEMA, createSeries: createEMASeries, update: updateEMASeries, buildLegend: buildEMALegend };
+window.EMA = { CONFIG: EMA_CONFIG, compute: computeEMA, createSeries: createEMASeries, update: updateEMASeries, buildLegend: buildEMALegend, setVisible: setEMAVisible };

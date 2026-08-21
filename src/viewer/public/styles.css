@@ -57,6 +57,9 @@ button {
 }
 button:hover { filter: brightness(1.1); }
 
+.toolbar label.toggle { cursor: pointer; user-select: none; }
+.toolbar label.toggle input { accent-color: var(--accent); cursor: pointer; }
+
 .meta { margin-left: auto; color: var(--muted); font-variant-numeric: tabular-nums; }
 
 main { position: relative; flex: 1; min-height: 0; }
@@ -93,6 +96,9 @@ main { position: relative; flex: 1; min-height: 0; }
 .draw-tools .dtool:hover { background: #0d1117; border-color: var(--border); filter: none; }
 .draw-tools .dtool.active { background: var(--accent); border-color: var(--accent); color: #fff; }
 .draw-tools .dtool.clear { color: var(--muted); }
+.draw-tools .dtool.pos-long { color: #26a69a; }
+.draw-tools .dtool.pos-short { color: #ef5350; }
+.draw-tools .dtool.pos-long.active, .draw-tools .dtool.pos-short.active { color: #fff; }
 .draw-tools .sep { width: 20px; height: 1px; background: var(--border); margin: 3px 0; }
 
 .status {
@@ -274,3 +280,4 @@ input[type='number'] {
 .legend .ema-title { color: var(--muted); font-weight: 700; letter-spacing: 0.3px; }
 .legend .ema-item { display: inline-flex; align-items: center; gap: 5px; color: var(--text); }
 .legend .ema-item i { width: 14px; height: 3px; border-radius: 2px; display: inline-block; }
+.legend .ema-item i.vline { width: 3px; height: 12px; border-radius: 1px; }

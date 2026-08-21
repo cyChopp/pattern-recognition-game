@@ -6,7 +6,7 @@ import { getCandles, getStoredBounds, listDatasets } from '../data/query.js';
 import { intervalMs, alignDown } from '../core/timeframe.js';
 import { existingPartitionYears } from '../storage/partitions.js';
 import { TIMEFRAMES, type Candle, type Timeframe } from '../core/types.js';
-import { loadStats, recordResult, recordPush, resetStats } from './gameStats.js';
+import { loadStats, recordResult, recordPush, resetStats, listDailyStats } from './gameStats.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = path.join(__dirname, 'public');
@@ -104,7 +104,9 @@ async function handleCandles(url: URL, res: http.ServerResponse): Promise<void> 
     sendJson(res, 400, { error: 'symbol and valid timeframe are required' });
     return;
   }
-  const limit = Math.min(Math.max(Number(url.searchParams.get('limit')) || 3000, 1), 200_000);
+  const limitRaw = url.searchParams.get('limit');
+  const all = limitRaw === 'all' || limitRaw === '0';
+  const limit = Math.min(Math.max(Number(limitRaw) || 3000, 1), 200_000);
   let start = url.searchParams.get('start') ? Number(url.searchParams.get('start')) : undefined;
   let end = url.searchParams.get('end') ? Number(url.searchParams.get('end')) : undefined;
 
@@ -115,7 +117,10 @@ async function handleCandles(url: URL, res: http.ServerResponse): Promise<void> 
       return;
     }
     end = bounds.latest;
-    start = Math.max(bounds.earliest ?? 0, end - (limit - 1) * intervalMs(timeframe));
+    // 'All' → from the earliest stored candle; otherwise the last `limit` bars.
+    start = all
+      ? (bounds.earliest ?? 0)
+      : Math.max(bounds.earliest ?? 0, end - (limit - 1) * intervalMs(timeframe));
   }
 
   const candles = await getCandles({ symbol, timeframe, start, end });
@@ -311,6 +316,7 @@ const server = http.createServer((req, res) => {
     if (p === '/api/game/history') return handleGameHistory(url, res);
     if (p === '/api/game/resolve' && method === 'POST') return handleGameResolve(req, res);
     if (p === '/api/game/stats') return sendJson(res, 200, { stats: loadStats() });
+    if (p === '/api/game/daily') return sendJson(res, 200, { days: listDailyStats() });
     if (p === '/api/game/result' && method === 'POST') return handleGameResult(req, res);
     if (p === '/api/game/reset' && method === 'POST') return sendJson(res, 200, { stats: resetStats() });
     if (p === '/vendor/lightweight-charts.js') return sendFile(res, LWC_PATH);

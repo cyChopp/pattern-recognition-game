@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Bybit Dataset Viewer</title>
-    <link rel="stylesheet" href="/styles.css?v=4" />
+    <link rel="stylesheet" href="/styles.css?v=10" />
   </head>
   <body>
     <header class="toolbar">
@@ -23,18 +23,37 @@
           <option value="3000" selected>3000</option>
           <option value="10000">10000</option>
           <option value="50000">50000</option>
+          <option value="all">All</option>
         </select>
       </label>
+      <label class="toggle"><input type="checkbox" id="toggle-ema" checked />EMAs</label>
+      <label class="toggle"><input type="checkbox" id="toggle-sessions" checked />NY sessions</label>
       <button id="reload">Reload</button>
       <span id="meta" class="meta"></span>
     </header>
     <main>
       <div id="chart"></div>
+      <div id="draw-tools" class="draw-tools">
+        <button id="draw-cursor" class="dtool active" title="Cursor (Esc)">↖</button>
+        <span class="sep"></span>
+        <button id="draw-trend" class="dtool" title="Trend line — click two endpoints">╱</button>
+        <button id="draw-hline" class="dtool" title="Horizontal line — click to place">─</button>
+        <button id="draw-vline" class="dtool" title="Vertical line — click to place">│</button>
+        <button id="draw-rect" class="dtool" title="Rectangle — click two opposite corners">▭</button>
+        <button id="draw-pen" class="dtool" title="Pen — press and drag to draw freehand">✎</button>
+        <span class="sep"></span>
+        <button id="draw-long" class="dtool pos-long" title="Long position projection — click to place, then drag the entry / TP / SL / right edge to adjust">⬈</button>
+        <button id="draw-short" class="dtool pos-short" title="Short position projection — click to place, then drag the entry / TP / SL / right edge to adjust">⬊</button>
+        <span class="sep"></span>
+        <button id="draw-clear" class="dtool clear" title="Clear all drawings">🗑</button>
+      </div>
       <div id="legend" class="legend"></div>
       <div id="status" class="status"></div>
     </main>
     <script src="/vendor/lightweight-charts.js"></script>
-    <script src="/ema.js?v=4"></script>
-    <script src="/app.js?v=6"></script>
+    <script src="/ema.js?v=5"></script>
+    <script src="/market.js?v=2"></script>
+    <script src="/drawings.js?v=4"></script>
+    <script src="/app.js?v=9"></script>
   </body>
 </html>

@@ -14,9 +14,26 @@ const TF_ORDER = ['5m', '15m', '1h', '4h', '1d'];
 const TF_MS = { '5m': 300_000, '15m': 900_000, '1h': 3_600_000, '4h': 14_400_000, '1d': 86_400_000 };
 
 let datasets = [];
-let chart, candleSeries, volumeSeries, emaSeries;
+let chart, candleSeries, volumeSeries, emaSeries, sessions;
 let entryLine = null, tpLine = null, slLine = null;
 let armed = null; // 'tp' | 'sl' | null
+
+// Overlay toggles, persisted across reloads.
+const showEMA = () => $('toggle-ema').checked;
+const showSessions = () => $('toggle-sessions').checked;
+function loadToggle(id, dflt) {
+  const v = localStorage.getItem(id);
+  $(id).checked = v == null ? dflt : v === '1';
+}
+function saveToggle(id) { localStorage.setItem(id, $(id).checked ? '1' : '0'); }
+
+// Push the currently displayed candles into the overlays and honor the toggles.
+function applyOverlays(candles) {
+  EMA.update(emaSeries, candles);
+  EMA.setVisible(emaSeries, showEMA());
+  sessions.setData(candles, tfSel.value);
+  sessions.setVisible(showSessions());
+}
 
 const round = {
   active: false, revealed: false, symbol: null, anchor: null, horizon: '1m',
@@ -48,6 +65,17 @@ function fmtPrice(p) {
 
 // ── Chart ─────────────────────────────────────────────────────────────────────
 
+// Append NY-session swatches to the EMA legend (dashed = vertical session line).
+function buildSessionLegend(el) {
+  if (!el) return;
+  el.insertAdjacentHTML(
+    'beforeend',
+    '<span class="ema-title">NY</span>' +
+      `<span class="ema-item"><i class="vline" style="background:${MarketSessions.OPEN_COLOR}"></i>Open 9:30</span>` +
+      `<span class="ema-item"><i class="vline" style="background:${MarketSessions.CLOSE_COLOR}"></i>Close 16:00</span>`,
+  );
+}
+
 function initChart() {
   chart = LS.createChart($('chart'), {
     layout: { background: { color: '#0e1116' }, textColor: '#d5dae1' },
@@ -65,6 +93,8 @@ function initChart() {
   chart.priceScale('vol').applyOptions({ scaleMargins: { top: 0.85, bottom: 0 } });
   emaSeries = EMA.createSeries(chart);
   EMA.buildLegend($('legend'));
+  buildSessionLegend($('legend'));
+  sessions = MarketSessions.create(chart, candleSeries);
 
   chart.subscribeClick((param) => {
     if (!round.active || round.revealed || !armed || !param.point) return;
@@ -162,7 +192,7 @@ async function loadHistory() {
   if (round.entry == null && data.entry != null) setEntry(roundPrice(data.entry));
   candleSeries.setData(data.candles);
   volumeSeries.setData(data.volume);
-  EMA.update(emaSeries, data.candles);
+  applyOverlays(data.candles);
   setMarkers();
   drawLines();
   setView(Math.max(0, round.history.length - 350), round.history.length - 1 + 8);
@@ -271,7 +301,7 @@ function renderReveal(futureCandles, futureVolume) {
   const allCandles = round.history.concat(futureCandles);
   candleSeries.setData(allCandles);
   volumeSeries.setData(round.historyVolume.concat(futureVolume));
-  EMA.update(emaSeries, allCandles);
+  applyOverlays(allCandles);
   drawLines();
   const hitMarker = round.hitTime != null
     ? [{ time: Math.floor(round.hitTime / 1000), position: round.outcome === 'tp' ? 'belowBar' : 'aboveBar',
@@ -324,7 +354,7 @@ function populateTimeframes() {
 
 // ── Drawing tools ───────────────────────────────────────────────────────────────
 
-const DRAW_BTN = { trend: 'draw-trend', hline: 'draw-hline', vline: 'draw-vline', rect: 'draw-rect', pen: 'draw-pen' };
+const DRAW_BTN = { trend: 'draw-trend', hline: 'draw-hline', vline: 'draw-vline', rect: 'draw-rect', pen: 'draw-pen', poslong: 'draw-long', posshort: 'draw-short' };
 function syncDrawButtons(tool) {
   for (const [t, id] of Object.entries(DRAW_BTN)) $(id).classList.toggle('active', t === tool);
   $('draw-cursor').classList.toggle('active', tool == null); // cursor is the "no tool" state
@@ -333,6 +363,7 @@ function initDrawings() {
   Drawings.init(chart, candleSeries, $('chart'), {
     onToolChange: syncDrawButtons,
     onActivate: disarm, // turning on a drawing tool cancels a pending TP/SL pick
+    roundPrice, // keep projection prices at the instrument's display precision
   });
   for (const [t, id] of Object.entries(DRAW_BTN)) $(id).addEventListener('click', () => Drawings.setTool(t));
   $('draw-cursor').addEventListener('click', () => Drawings.deactivate());
@@ -347,7 +378,18 @@ async function init() {
     renderStats((await fetchJson('/api/game/stats')).stats);
   } catch (err) { setHint('Failed to reach server: ' + err.message); return; }
   if (datasets.length === 0) { setHint('No datasets found. Run <b>npm run data:download</b> first.'); return; }
+  loadToggle('toggle-ema', true);
+  loadToggle('toggle-sessions', true);
   populateSymbols();
+
+  $('toggle-ema').addEventListener('change', () => {
+    saveToggle('toggle-ema');
+    EMA.setVisible(emaSeries, showEMA());
+  });
+  $('toggle-sessions').addEventListener('change', () => {
+    saveToggle('toggle-sessions');
+    sessions.setVisible(showSessions());
+  });
 
   symbolSel.addEventListener('change', () => { populateTimeframes(); nextRound(); });
   horizonSel.addEventListener('change', nextRound);
